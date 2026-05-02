@@ -1,0 +1,94 @@
+{
+  "words": [
+    {
+      "word": "aeropuerto",
+      "translation": "airport",
+      "category": "Travel",
+      "example_sentence": "El aeropuerto está muy lejos de la ciudad."
+    },
+    {
+      "word": "billete",
+      "translation": "ticket",
+      "category": "Travel",
+      "example_sentence": "Tengo un billete de tren para Madrid."
+    },
+    {
+      "word": "desayuno",
+      "translation": "breakfast",
+      "category": "Food",
+      "example_sentence": "Me gusta tomar café en el desayuno."
+    },
+    {
+      "word": "enfermo",
+      "translation": "sick",
+      "category": "Health",
+      "example_sentence": "Hoy no puedo ir a trabajar porque estoy enfermo."
+    },
+    {
+      "word": "tienda",
+      "translation": "shop/store",
+      "category": "Shopping",
+      "example_sentence": "Hay una tienda de ropa nueva en el centro."
+    },
+    {
+      "word": "vecino",
+      "translation": "neighbor",
+      "category": "People",
+      "example_sentence": "Mi vecino es muy simpático y amable."
+    },
+    {
+      "word": "dinero",
+      "translation": "money",
+      "category": "Shopping",
+      "example_sentence": "No tengo mucho dinero en efectivo."
+    },
+    {
+      "word": "verano",
+      "translation": "summer",
+      "category": "Time",
+      "example_sentence": "Hace mucho calor en verano."
+    },
+    {
+      "word": "aprender",
+      "translation": "to learn",
+      "category": "Education",
+      "example_sentence": "Quiero aprender español este año."
+    },
+    {
+      "word": "siempre",
+      "translation": "always",
+      "category": "Time",
+      "example_sentence": "Siempre leo un libro antes de dormir."
+    },
+    {
+      "word": "cine",
+      "translation": "cinema",
+      "category": "Entertainment",
+      "example_sentence": "Vamos al cine a ver una película el sábado."
+    },
+    {
+      "word": "caro",
+      "translation": "expensive",
+      "category": "Shopping",
+      "example_sentence": "Ese coche es demasiado caro para mí."
+    },
+    {
+      "word": "lluvia",
+      "translation": "rain",
+      "category": "Weather",
+      "example_sentence": "No me gusta salir de casa cuando hay lluvia."
+    },
+    {
+      "word": "temprano",
+      "translation": "early",
+      "category": "Time",
+      "example_sentence": "Mañana me tengo que levantar muy temprano."
+    },
+    {
+      "word": "viaje",
+      "translation": "trip",
+      "category": "Travel",
+      "example_sentence": "Mi viaje a Italia fue increíble."
+    }
+  ]
+}

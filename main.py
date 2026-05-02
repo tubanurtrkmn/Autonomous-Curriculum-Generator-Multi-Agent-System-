@@ -1,11 +1,12 @@
 import os
+import time
 import json
 import logging
 from typing import List, Dict, Any, TypedDict, Optional, Literal
 from pydantic import BaseModel, Field
 
 from dotenv import load_dotenv
-from langchain_google_genai import ChatGoogleGenerativeAI
+from langchain_openai import ChatOpenAI
 from langchain_core.messages import SystemMessage, HumanMessage, AIMessage, BaseMessage
 from langgraph.graph import StateGraph, START, END
 from duckduckgo_search import DDGS
@@ -15,20 +16,25 @@ logging.basicConfig(level=logging.INFO, format='%(asctime)s - %(levelname)s - %(
 
 load_dotenv()
 
-# Ensure we have GEMINI API KEY
-if not os.getenv("GEMINI_API_KEY"):
-    raise ValueError("GEMINI_API_KEY environment variable is not set. Please set it in .env")
+# Ensure we have API KEY
+if not os.getenv("API_KEY"):
+    raise ValueError("API_KEY environment variable is not set. Please set it in .env")
 
 # 1. Models
-llm = ChatGoogleGenerativeAI(
-    model="gemini-2.5-pro",
-    temperature=0.2, # Low temperature for more deterministic/factual output
-    max_output_tokens=8192
+llm = ChatOpenAI(
+    base_url="https://openrouter.ai/api/v1",
+    api_key=os.getenv("API_KEY"),
+    model="google/gemma-3-27b-it:free",
+    temperature=0.2, 
+    max_retries=10
 )
 
-reviewer_llm = ChatGoogleGenerativeAI(
-    model="gemini-2.5-pro",
-    temperature=0.1
+reviewer_llm = ChatOpenAI(
+    base_url="https://openrouter.ai/api/v1",
+    api_key=os.getenv("API_KEY"),
+    model="google/gemma-3-27b-it:free",
+    temperature=0.1,
+    max_retries=10
 )
 
 # 2. State & Schemas
@@ -88,8 +94,8 @@ def researcher_node(state: GraphState) -> Dict:
     query1 = f"CEFR {level} {language} grammar topics syllabus curriculum authoritative"
     query2 = f"CEFR {level} {language} vocabulary list themes categories"
     
-    results1 = search_duckduckgo(query1, max_results=4)
-    results2 = search_duckduckgo(query2, max_results=4)
+    results1 = search_duckduckgo(query1, max_results=2)
+    results2 = search_duckduckgo(query2, max_results=2)
     
     notes = f"--- GRAMMAR RESEARCH ---\n{results1}\n\n--- VOCABULARY RESEARCH ---\n{results2}"
     logging.info("Researcher gathered information.")
@@ -107,7 +113,7 @@ def grammar_designer_node(state: GraphState) -> Dict:
 Your task is to design a strict {level} CEFR-aligned Grammar Curriculum for {language}.
 Ground your curriculum heavily on the following research notes.
 DO NOT include grammar points above the {level} level (no level hallucinations).
-Sequence the topics logically (prerequisites first).
+Sequence the topics logically (prerequisites first). Cover about 4 to 5 key grammar topics.
 
 Research Notes:
 {research}
@@ -118,11 +124,12 @@ Research Notes:
     structured_llm = llm.with_structured_output(GrammarCurriculum)
     result = structured_llm.invoke([SystemMessage(content=prompt), HumanMessage(content="Generate the Grammar Curriculum JSON")])
     
-    logging.info("Grammar Designer generated draft.")
+    logging.info("Grammar Designer generated draft. Waiting 20s to avoid rate limit...")
+    time.sleep(20)
     return {"grammar_draft": result.model_dump()}
 
 def vocabulary_designer_node(state: GraphState) -> Dict:
-    """Designs the vocabulary curriculum based on research."""
+
     language = state["language"]
     level = state["level"]
     research = state["research_notes"]
@@ -132,7 +139,7 @@ def vocabulary_designer_node(state: GraphState) -> Dict:
 Your task is to design a strict {level} CEFR-aligned Vocabulary Curriculum for {language}.
 Ground your curriculum heavily on the following research notes.
 DO NOT include vocabulary above the {level} level. 
-Ensure the list is comprehensive (at least 50 distinct words), de-duplicated, and categorized.
+Ensure the list is comprehensive (at least 15 distinct words), de-duplicated, and categorized.
 
 Research Notes:
 {research}
@@ -143,7 +150,8 @@ Research Notes:
     structured_llm = llm.with_structured_output(VocabularyCurriculum)
     result = structured_llm.invoke([SystemMessage(content=prompt), HumanMessage(content="Generate the Vocabulary Curriculum JSON")])
     
-    logging.info("Vocabulary Designer generated draft.")
+    logging.info("Vocabulary Designer generated draft. Waiting 20s to avoid rate limit...")
+    time.sleep(20)
     return {"vocabulary_draft": result.model_dump()}
 
 def reviewer_node(state: GraphState) -> Dict:
@@ -198,9 +206,7 @@ def build_graph() -> StateGraph:
     
     workflow.add_edge(START, "researcher")
     workflow.add_edge("researcher", "grammar_designer")
-    workflow.add_edge("researcher", "vocabulary_designer")
-    
-    workflow.add_edge("grammar_designer", "reviewer")
+    workflow.add_edge("grammar_designer", "vocabulary_designer")
     workflow.add_edge("vocabulary_designer", "reviewer")
     
     workflow.add_conditional_edges(

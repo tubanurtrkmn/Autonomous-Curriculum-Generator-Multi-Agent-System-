@@ -1,0 +1,40 @@
+{
+  "topics": [
+    {
+      "topic_name": "Present Tense (Regular Verbs)",
+      "explanation": "Conjugation of regular -ar, -er, and -ir verbs in the present indicative tense.",
+      "examples": [
+        "Yo hablo español.",
+        "Nosotros comemos manzanas.",
+        "Ellos viven en Madrid."
+      ]
+    },
+    {
+      "topic_name": "Ser vs. Estar",
+      "explanation": "Understanding the difference between the two verbs for 'to be'. 'Ser' is used for permanent characteristics, origin, and time. 'Estar' is used for temporary states, locations, and emotions.",
+      "examples": [
+        "Soy de México. (Origin)",
+        "Estoy cansado hoy. (Temporary state)",
+        "El libro está en la mesa. (Location)"
+      ]
+    },
+    {
+      "topic_name": "Preterite Tense (Regular Verbs)",
+      "explanation": "Conjugation of regular verbs in the simple past tense (pretérito indefinido) for completed actions.",
+      "examples": [
+        "Ayer hablé con mi madre.",
+        "Comí una pizza anoche.",
+        "Vivieron en España por un año."
+      ]
+    },
+    {
+      "topic_name": "Direct Object Pronouns",
+      "explanation": "Using pronouns (me, te, lo/la, nos, os, los/las) to replace the direct object in a sentence.",
+      "examples": [
+        "Tengo el libro. -> Lo tengo.",
+        "Veo a María. -> La veo.",
+        "Compramos las manzanas. -> Las compramos."
+      ]
+    }
+  ]
+}

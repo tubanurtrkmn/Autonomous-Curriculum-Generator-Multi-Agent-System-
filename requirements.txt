@@ -1,6 +1,6 @@
 langgraph
 langchain-core
-langchain-google-genai
+langchain-openai
 duckduckgo-search
 pydantic
 python-dotenv
